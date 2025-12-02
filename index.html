@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Compassion Buenavista - Santa Cruz, Bolivia</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        /* Estilos para el menú desplegable */
+        .menu-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-button {
+            background-color: #09446b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-button:hover {
+            background-color: #2980b9;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            z-index: 1000;
+            list-style: none;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dropdown-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #2683df;
+            color: #2c3e50;
+        }
+
+        
+
+       
+
+        /* PANEL DE GRADUADOS */
+        .panel-graduados {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            z-index: 1001;
+            transition: right 0.4s ease;
+            overflow-y: auto;
+        }
+
+        .panel-graduados.active {
+            right: 0;
+        }
+
+        .panel-header {
+            background: #230a6e;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cerrar-panel {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .galeria-graduados {
+            padding: 20px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .foto-graduado {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .foto-graduado:hover {
+            transform: translateY(-5px);
+        }
+
+        .foto-graduado img {
+            width: 100%;
+            height: 300x;
+            object-fit: cover;
+        }
+
+        .info-graduado {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .nombre-graduado {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .promocion-graduado {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imagenes-fum/FUMH.jpeg') no-repeat center center/cover;
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+        }
+        
+  
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #12171d;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .program-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+     
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="overlay" id="overlay"></div>
+
+   
+
+  
+    <div class="panel-graduados" id="panelGraduados">
+        <div class="panel-header">
+            <h2>🎓 Nuestros Graduados</h2>
+            <button class="cerrar-panel" id="cerrarPanel">×</button>
+        </div>
+        
+        <div class="galeria-graduados">
+           
+         
+          
+           
+            <div class="foto-graduado">
+                <img src="imagenes-fum/grupal2025.jpeg" alt=" Promoción GAP 2025">
+                <div class="info-graduado">
+                    <div class="nombre-graduado"></div>
+                    <div class="promocion-graduado">Promoción GAP 2025</div>
+                </div>
+                <img src="imagenes-fum/naty.jpeg" alt="Nathalia Choré - Promocion 2025">
+                <div class="info-graduado">
+                    <div class="nombre-graduado">Nathalia Choré</div>
+                    <div class="promocion-graduado">Promoción 2025</div>
+                </div>
+                <img src="imagenes-fum/becka.jpeg" alt="Lisbeth Mendoza - Promocion 2025">
+                <div class="info-graduado">
+                    <div class="nombre-graduado">Lisbeth Mendoza</div>
+                    <div class="promocion-graduado">Promoción 2025</div>
+                </div>
+                <img src="imagenes-fum/josue.jpeg" alt="Josue - Promocion 2025">
+                <div class="info-graduado">
+                    <div class="nombre-graduado">Josue Lopéz</div>
+                    <div class="promocion-graduado">Promoción 2025</div>
+                </div>
+                <img src ="imagenes-fum/yass.jpeg" alt="Yass - Promocion 2025">
+                <div class="info-graduado">
+                    <div class="nombre-graduado">Yasmin Garcia</div>
+                    <div class="promocion-graduado">Promoción 2025</div>
+                </div>
+            </div>
+
+          
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+    <!-- Imagen SOLA a la izquierda -->
+    <div style="display: flex; align-items: center;">
+        <img src="imagenes-fum/fundacion.jpg" alt="Logo FUMH" style="height: 80px;">
+    </div>
+    
+    <!-- Título CENTRADO -->
+    <div class="logo" style="flex: 1; text-align: center;">
+        FUMH Buenavista
+    </div>
+    
+
+                
+                <!-- Menú desplegable -->
+                <div class="menu-container">
+                    <button class="menu-button" id="menuButton">
+                        ☰ Menú
+                    </button>
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#programas">Programas</a></li>
+                        <li><a href="#ayudar">Cómo Ayudar</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#panel-graduados" id="menuGraduados">Graduados</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content"> 
+            <h1>Transformando Vidas con el Amor de Cristo</h1>
+            <p>FUNDACION MONTE HOREB BuenaVista - Santa Cruz - Bolivia</p>
+            <a href="#ayudar" class="btn">Únete a Nuestra Misión</a>
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <div class="container">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p>Por más de 18 años, hemos servido como centro de Compassion International en BuenaVista, Santa Cruz, Bolivia, dedicados a liberar a los niños de la pobreza espiritual, económica, social y física.</p>
+                
+                <h3 style="margin: 2rem 0 1rem 0;">Nuestra Misión</h3>
+                <p>Guiar a niños y adolescentes hacia un encuentro personal con Jesucristo, proporcionándoles educación, cuidado integral y desarrollo de habilidades para la vida.</p>
+                
+                <h3 style="margin: 2rem 0 1rem 0;">Nuestra Visión</h3>
+                <p>Ver a cada niño convertido en un adulto responsable, autosuficiente y comprometido con su comunidad y con Dios.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="programas" style="background: #162e46;">
+        <div class="container">
+            <h2 class="section-title">Nuestros Programas</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h3></h3> Programa Infantil</h3>
+                    <p>Atención integral para niños de 3-11 años con educación cristiana, refuerzo escolar y alimentación nutritiva.</p>
+                </div>
+                
+                <div class="program-card">
+                    <h3> Programa Adolescentes</h3>
+                    <p>Formación en valores, discipulado cristiano y desarrollo de habilidades para jóvenes de 12-18 años.</p>
+                </div>
+                
+                <div class="program-card">
+                    <h3> Escuela para Padres</h3>
+                    <p>Capacitación y apoyo espiritual para familias, fortaleciendo los lazos familiares desde principios cristianos.</p>
+                </div>
+                
+                <div class="program-card">
+                    <h3> Apoyo Educativo</h3>
+                     <p style="text-align: center;">Tutorías, materiales escolares y seguimiento académico personalizado para cada niño.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ayudar">
+        <div class="container">
+            <h2 class="section-title">Cómo Puedes Ayudar</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h3> Oración</h3>
+                    <p>Únete a nuestra cadena de oración por los niños y sus familias.</p>
+                </div>
+                
+                <div class="program-card">
+                    <h3> Voluntariado</h3>
+                    <p>Dona tu tiempo y talentos para servir en nuestros programas.</p>
+                </div>
+                
+                <div class="program-card">
+                    <h3> Donaciones</h3>
+                    <p>Contribuye con recursos para materiales, alimentos y mejoras de infraestructura.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <p><strong>📍 Dirección:</strong> BuenaVista, Santa Cruz - Bolivia</p>
+                <p><strong>📞 Teléfono:</strong> 74667906</p>
+                <p><strong>📧 Email:</strong>choredaza2709@gmail.com </p>
+                <p><strong>⏰ Horario de atención:</strong> Lunes a Viernes 8:00 - 17:00</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Centro Compassion Buenavista - Santa Cruz, Bolivia. Todos los derechos reservados.</p>
+            <p style="margin-top: 1rem;">Ministerio afiliado a Compassion International</p>
+        </div>
+    </footer>
+
+    <script>
+        
+        const botonGraduados = document.getElementById('botonGraduados');
+        const panelGraduados = document.getElementById('panelGraduados');
+        const cerrarPanel = document.getElementById('cerrarPanel');
+        const overlay = document.getElementById('overlay');
+        const menuGraduados = document.getElementById('menuGraduados');
+
+        menuGraduados.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelGraduados.classList.add('active');
+            overlay.classList.add('active');
+            dropdownMenu.classList.remove('active');
+        });
+
+        
+        cerrarPanel.addEventListener('click', function() {
+            panelGraduados.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+       
+        overlay.addEventListener('click', function() {
+            panelGraduados.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            if (anchor.id !== 'menuGraduados') {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    document.getElementById('dropdownMenu').classList.remove('active');
+                });
+            }
+        });
+
+        // Funcionalidad del menú desplegable
+        const menuButton = document.getElementById('menuButton');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        menuButton.addEventListener('click', function(event) {
+            dropdownMenu.classList.toggle('active');
+            event.stopPropagation();
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.menu-container')) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
